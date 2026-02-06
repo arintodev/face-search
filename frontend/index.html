@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Finder AI | Local Gallery Search</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav>
+        <div class="logo">
+            <i class="fa-solid fa-face-viewfinder"></i>
+            <span>FaceFinder AI</span>
+        </div>
+        <div class="nav-links">
+            <button id="nav-gallery" class="active">Gallery</button>
+            <button id="nav-search">Face Search</button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Gallery Section -->
+        <section id="gallery-section" class="active">
+            <div class="header-content">
+                <h1>Local Image Gallery</h1>
+                <p>Upload photos to index them using DeepFace embeddings.</p>
+
+                <div class="upload-container">
+                    <div id="drop-zone" class="drop-zone">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <p>Drag & Drop photos here or <span>Browse Files</span></p>
+                        <input type="file" id="file-upload" accept="image/*" multiple hidden>
+                    </div>
+                    <div id="upload-progress-container" class="upload-progress-container hidden">
+                        <div class="progress-info">
+                            <span id="progress-status">Uploading...</span>
+                            <span id="progress-percent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="progress-fill" class="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="gallery-grid" class="gallery-grid">
+                <!-- Images will be loaded here -->
+                <div class="empty-state">
+                    <i class="fa-regular fa-image"></i>
+                    <p>No photos uploaded yet. Start by adding some to your gallery!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section id="search-section">
+            <div class="header-content">
+                <h1>Find Your Photo</h1>
+                <p>Take a selfie or upload a reference photo to find matches in the gallery.</p>
+            </div>
+
+            <div class="search-container">
+                <div class="search-input-card">
+                    <div class="webcam-container" id="webcam-container">
+                        <video id="webcam" autoplay playsinline></video>
+                        <canvas id="canvas" hidden></canvas>
+                        <div class="video-overlay"></div>
+                        <div class="scan-line"></div>
+                    </div>
+
+                    <div class="search-actions">
+                        <button id="capture-btn" class="btn-primary">
+                            <i class="fa-solid fa-camera"></i> Capture Selfie
+                        </button>
+                        <div class="divider">OR</div>
+                        <label for="search-upload" class="btn-secondary">
+                            <i class="fa-solid fa-upload"></i> Upload Reference
+                        </label>
+                        <input type="file" id="search-upload" accept="image/*" hidden>
+                    </div>
+                </div>
+
+                <div class="search-results-area">
+                    <h3>Search Results</h3>
+                    <div id="results-grid" class="gallery-grid small">
+                        <div class="placeholder-text">Capture or upload a photo to start searching...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="hidden">
+        <div class="loader"></div>
+        <p id="loading-text">Processing Face...</p>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
